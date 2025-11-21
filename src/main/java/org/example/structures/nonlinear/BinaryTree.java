@@ -12,7 +12,7 @@ public class BinaryTree {
     }
 
     public void traverseInOrder() {
-        System.out.println("In Order:");
+        System.out.println("Inorder Traversal:");
         traverseInOrder(root);
         System.out.println();
     }
@@ -26,7 +26,7 @@ public class BinaryTree {
     }
 
     public void traversePreOrder() {
-        System.out.println("Pre Order:");
+        System.out.println("Preorder Traversal:");
         traversePreOrder(root);
         System.out.println();
     }
@@ -40,9 +40,33 @@ public class BinaryTree {
     }
 
     public void traversePostOrder() {
-        System.out.println("Post Order:");
+        System.out.println("Postorder Traversal:");
         traversePostOrder(root);
         System.out.println();
+    }
+
+    public int getHeight() {
+        return root.getHeight();
+    }
+
+    public int getMinValue() {
+        int min = 0;
+        BinaryTreeNode pointer = root;
+        while (pointer != null) {
+            min = pointer.getData();
+            pointer = pointer.getLeft();
+        }
+        return min;
+    }
+
+    public int getMaxValue() {
+        int min = 0;
+        BinaryTreeNode pointer = root;
+        while (pointer != null) {
+            min = pointer.getData();
+            pointer = pointer.getRight();
+        }
+        return min;
     }
 
     @Override

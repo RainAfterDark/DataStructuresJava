@@ -35,14 +35,18 @@ public class BinaryTreeNode {
         this.right = right;
     }
 
-    private int height(BinaryTreeNode node) {
+    private int getHeight(BinaryTreeNode node) {
         if (node == null) return -1;
-        return 1 + Math.max(height(node.getLeft()), height(node.getRight()));
+        return 1 + Math.max(getHeight(node.getLeft()), getHeight(node.getRight()));
+    }
+
+    public int getHeight() {
+        return getHeight(this);
     }
 
     private int getBalanceFactor(BinaryTreeNode node) {
         if (node == null) return 0;
-        return height(node.getLeft()) - height(node.getRight());
+        return getHeight(node.getLeft()) - getHeight(node.getRight());
     }
 
     public int getBalanceFactor() {
