@@ -1,12 +1,13 @@
 package org.example;
 
+import org.example.structures.nonlinear.AVLTree;
 import org.example.structures.nonlinear.BinarySearchTree;
 
 import java.util.Scanner;
 
 public class InteractiveBST {
     public static void main(String[] args) {
-        BinarySearchTree bst = new BinarySearchTree();
+        BinarySearchTree bst = new AVLTree(); // AVL is an implementation of BinarySearchTree
         Scanner optScanner = new Scanner(System.in);
         Scanner intScanner = new Scanner(System.in);
 
